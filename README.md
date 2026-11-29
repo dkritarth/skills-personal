@@ -18,6 +18,14 @@ Personal skills repository for Kritarth Dandapat.
 - **repo-wiki**: Distills repository documentation into a version-controlled GitHub wiki with freshness tracking.
 - **llm-harness**: Builds empirical benchmark test fixtures and evaluation suites for LLM prompts and pipelines.
 
+## Sync to Claude Code, Codex, and Antigravity
+
+`python3 scripts/sync_agent_skills.py` links every installed skill into
+Antigravity's global skills folder (`~/.gemini/config/skills`, used by the IDE,
+`agy`, and T3 Code), and links any personal skill that Claude Code
+(`~/.claude/skills`) or Codex (`~/.codex/skills`) is missing. It never replaces
+real directories. Rerun it after adding a skill. Use `--dry-run` to preview.
+
 ## Status
 
 Configured as a personal Claude Code plugin marketplace (`.claude-plugin/marketplace.json`).
