@@ -177,6 +177,37 @@
       user-select: none;
     }
 
+    .more-skills > summary {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .more-skills > summary:hover {
+      background: var(--card-hover);
+    }
+
+    .more-skills[open] .when-closed,
+    .more-skills:not([open]) .when-open {
+      display: none;
+    }
+
+    .skill-card.starred {
+      border-width: 2px;
+    }
+
+    .star {
+      color: #b7791f;
+    }
+
+    [data-theme="dark"] .star {
+      color: #f6c453;
+    }
+
     .skill-card:hover {
       background: var(--card-hover);
       box-shadow: 3px 3px 0 var(--border);
@@ -472,32 +503,32 @@
   </header>
 
   <div class="search-container">
-    <input type="text" id="search" class="search-box" placeholder="Filter by name, tag (e.g. 'custom', 'auto', 'manual'), or keywords...">
+    <input type="text" id="search" class="search-box" placeholder="Filter by name, tag (e.g. 'starred', 'custom', 'auto', 'manual'), or keywords...">
   </div>
 
-  <!-- Section 1: Active Agent-Invoked Skills -->
-  <section id="section-auto">
-    <h2>1. Agent-Invoked Skills <span class="section-note">(Always active in background)</span></h2>
-    <div class="skills-grid" id="grid-auto"></div>
+  <section id="section-starred">
+    <h2><span><span aria-hidden="true">★</span> Main skills</span> <span class="section-note">Used the most</span></h2>
+    <div class="skills-grid" id="grid-starred"></div>
   </section>
 
-  <!-- Section 2: Custom Skills -->
+  <details id="more-skills" class="more-skills">
+    <summary><span class="when-closed">Show more skills</span><span class="when-open">Show fewer skills</span> <span id="more-count"></span></summary>
+
   <section id="section-custom">
-    <h2>2. Custom Skills <span class="section-note">(Authored by Kritarth Dandapat)</span></h2>
+    <h2>More custom skills <span class="section-note">Written or adapted by Kritarth Dandapat</span></h2>
     <div class="skills-grid" id="grid-custom"></div>
   </section>
 
-  <!-- Section 3: High-Utility Engineering & Academic Skills -->
   <section id="section-engineering">
-    <h2>3. General & Engineering Skills <span class="section-note">(Matt Pocock & Academic Imports)</span></h2>
+    <h2>Engineering and academic <span class="section-note">Imported, including Matt Pocock's collection</span></h2>
     <div class="skills-grid" id="grid-engineering"></div>
   </section>
 
-  <!-- Section 4: Specialized & On-Demand Suites -->
   <section id="section-specialized">
-    <h2>4. Specialized & On-Demand Skills <span class="section-note">(Cloudflare & Anthropic Suites)</span></h2>
+    <h2>Cloudflare and Anthropic suites <span class="section-note">Imported</span></h2>
     <div class="skills-grid" id="grid-specialized"></div>
   </section>
+  </details>
 
   <!-- Modal Reader Overlay -->
   <div id="modal-reader" class="modal-overlay" hidden>
@@ -563,6 +594,7 @@
       const tags = [
         skill.is_auto ? 'auto' : 'manual',
         skill.is_custom ? 'custom' : 'imported',
+        skill.is_starred ? 'starred main' : '',
         skill.category,
         skill.name,
         skill.desc
@@ -575,6 +607,14 @@
       const name = document.createElement('span');
       name.className = 'skill-name';
       name.textContent = skill.name;
+      if (skill.is_starred) {
+        card.classList.add('starred');
+        const star = document.createElement('span');
+        star.className = 'star';
+        star.textContent = '★ ';
+        star.setAttribute('aria-hidden', 'true');
+        name.prepend(star);
+      }
 
       const badgeGroup = document.createElement('div');
       badgeGroup.className = 'badge-group';
@@ -734,15 +774,15 @@
 
       document.getElementById('total-count').textContent = skillsData.length;
 
-      const gridAuto = document.getElementById('grid-auto');
+      const gridStarred = document.getElementById('grid-starred');
       const gridCustom = document.getElementById('grid-custom');
       const gridEngineering = document.getElementById('grid-engineering');
       const gridSpecialized = document.getElementById('grid-specialized');
 
       skillsData.forEach(skill => {
         const card = createSkillCard(skill);
-        if (skill.category === 'auto') {
-          gridAuto.appendChild(card);
+        if (skill.is_starred) {
+          gridStarred.appendChild(card);
         } else if (skill.category === 'custom') {
           gridCustom.appendChild(card);
         } else if (skill.category === 'engineering') {
@@ -751,6 +791,9 @@
           gridSpecialized.appendChild(card);
         }
       });
+
+      document.getElementById('more-count').textContent =
+        `(${skillsData.filter(skill => !skill.is_starred).length})`;
 
       // Handle direct hash navigation
       if (window.location.hash) {
@@ -762,8 +805,16 @@
 
     // Live search filter
     const searchInput = document.getElementById('search');
+    const moreSkills = document.getElementById('more-skills');
+    let wasOpen = null; // what the reader had chosen before searching
     searchInput.addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase().trim();
+      if (q && wasOpen === null) wasOpen = moreSkills.open;
+      if (q) moreSkills.open = true;
+      else if (wasOpen !== null) {
+        moreSkills.open = wasOpen;
+        wasOpen = null;
+      }
       const allCards = document.querySelectorAll('.skill-card');
       let visible = 0;
 

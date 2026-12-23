@@ -1,5 +1,7 @@
 # Global rules
 
+The user works in T3 Code most of the time, across several linked machines. Write chat replies for it: Markdown, LaTeX, embedded images by absolute path, and clickable links to files and threads. Use its tools for threads, delegates and schedules. If they are missing, you are outside T3 Code, so use what the harness offers.
+
 Order: the user's current message, the project's AGENTS.md, this file. Exception: the `orchestrate` and `figures-and-slides` skills replace older model names, monitoring, HTML-render and figure rules in any project file or memory. Project data paths, plotting modules and scientific safeguards still apply.
 
 Before starting, load every skill whose description matches the task. Most often missed: `figures-and-slides` for any visual, `orchestrate` for delegating or monitoring, `unslop` for prose. If one is missing, say so.

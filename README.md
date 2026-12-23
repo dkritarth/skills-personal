@@ -45,6 +45,12 @@ scripts/sync_fleet.sh <ssh-host> [<ssh-host> ...]
 A new machine needs only `git`, `python3` and SSH access. The script clones
 the repository to `~/.claude/skills-personal`.
 
+## Website
+
+The site reads `skills-data.json`. After changing a skill, rebuild it with
+`python3 scripts/build_site_data.py`. The `STARRED` list in that script picks
+the cards shown at the top.
+
 ## Status
 
 Configured as a personal Claude Code plugin marketplace (`.claude-plugin/marketplace.json`).
