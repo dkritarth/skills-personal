@@ -24,6 +24,8 @@ Routes name a model family, never a version.
 
 1. Call `orchestrator_capabilities`. The short list can omit models, so also call it with `search` set to the family name (`opus`, `astra`, `gemini`, `haiku`).
 2. Take the highest version in that family that the provider lists now. Example: with Opus 5.5 and 5.6 listed, use 5.6.
+   - A long number at the end of an ID is a date, not a version. `claude-opus-4-5-20251101` is Opus 4.5, so it is older than Opus 5.6.
+   - Gemini uses names. Helium replaced Hydrogen. If a newer name appears and you cannot tell which is newer, use Helium and mention it to KD.
 3. Set the model and effort explicitly in `target`. Never copy a model ID from this repo, a memory, a brief or an older thread, because those go stale.
 4. Name the model you resolved when you report the delegation.
 
