@@ -13,7 +13,7 @@ Give each delegate the request and relevant context. Keep review and feedback wo
 
 For a code review, ask each delegate for a score out of 10. Count each full review pass as one round. A fresh review after fixes starts a new round.
 
-If the work ends in a pull request, put the results in the PR description before the model and harness line at the end:
+If the work ends in a pull request, put the results at the end of the PR description:
 
 ```markdown
 ## Council review

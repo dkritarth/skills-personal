@@ -17,8 +17,6 @@ Personal skills repository for Kritarth Dandapat.
 
 - **freeflow**: Publish self-contained HTML plans, dashboards, and mockups to a self-hosted Cloudflare Worker via `dkraft-publish`. Project source: [FreeFlow](https://github.com/dkritarth/FreeFlow).
 - **orchestrate**: T3 Code routing by model family. Opus leads and codes, Astra talks and reviews, Gemini drafts prose and researches, Haiku monitors. The latest version is looked up each time.
-- **repo-wiki**: Distills repository documentation into a version-controlled GitHub wiki with freshness tracking.
-- **llm-harness**: Builds empirical benchmark test fixtures and evaluation suites for LLM prompts and pipelines.
 
 ## Sync to Claude Code, Codex, and Antigravity
 

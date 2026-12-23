@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from sync_agent_skills import RETIRED
+
 REPO = Path(__file__).resolve().parents[1]
 STARRED = [
     "orchestrate",
@@ -21,11 +23,7 @@ STARRED = [
     "academic-humanizer",
     "latex",
 ]
-CLOUDFLARE = {
-    "agents-sdk", "cloudflare", "cloudflare-email-service", "cloudflare-one",
-    "cloudflare-one-migrations", "durable-objects", "sandbox-sdk",
-    "turnstile-spin", "web-perf", "workers-best-practices", "wrangler",
-}
+CLOUDFLARE = {"cloudflare", "workers-best-practices", "wrangler"}
 IMPORTED = {"academic-humanizer", "markitdown-converter"}
 
 
@@ -52,6 +50,8 @@ for path in sorted((REPO / "skills").rglob("SKILL.md")):
         continue
     frontmatter = path.read_text(encoding="utf-8").split("---\n", 2)[1]
     name = field(frontmatter, "name") or path.parent.name
+    if name in RETIRED:
+        continue
     kind = category(relative.parts[1])
     card = {
         "id": name,

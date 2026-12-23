@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Set up or refresh personal skills and global agent rules on this machine.
 
-1. Replaces stale copies of personal skills in ~/.claude/skills and
+1. Removes retired skills (RETIRED in sync_agent_skills.py) from every tool.
+2. Replaces stale copies of personal skills in ~/.claude/skills and
    ~/.codex/skills with links to this repository. Old copies move to
    ~/.local/share/skills-backup/<timestamp>/ and are never deleted.
-2. Runs sync_agent_skills.py, which links whatever is still missing.
-3. Writes global/AGENTS.md into each tool's global instruction file, between
+3. Runs sync_agent_skills.py, which links whatever is still missing.
+4. Writes global/AGENTS.md into each tool's global instruction file, between
    the kd-rules markers. Text outside the markers is left alone.
 
 Safe to run repeatedly. Use --dry-run to preview.
@@ -14,12 +15,15 @@ Safe to run repeatedly. Use --dry-run to preview.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+from sync_agent_skills import RETIRED
 
 HOME = Path.home()
 REPO = Path(__file__).resolve().parents[1]
@@ -30,6 +34,12 @@ RULE_FILES = [
     HOME / ".gemini" / "GEMINI.md",
     HOME / ".config" / "opencode" / "AGENTS.md",
 ]
+ALL_SKILL_DIRS = SKILL_DIRS + [
+    HOME / ".gemini" / "skills",
+    HOME / ".gemini" / "config" / "skills",
+    HOME / ".agents" / "skills",
+]
+BACKUP = HOME / ".local" / "share" / "skills-backup" / time.strftime("%Y%m%d-%H%M%S")
 START, END = "<!-- kd-rules:start -->", "<!-- kd-rules:end -->"
 # Maintained in its own private repository; the copy here is only a snapshot.
 NOT_FROM_HERE = {"msu-dminer-fleet"}
@@ -45,8 +55,27 @@ def is_stale(copy: Path, source: Path) -> bool:
     )
 
 
+def set_aside(path: Path) -> None:
+    """Remove a link, or move a real folder to the backup folder."""
+    if path.is_symlink():
+        path.unlink()
+        return
+    saved = BACKUP / path.relative_to(HOME).as_posix().lstrip(".")
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(path), str(saved))
+
+
+def remove_retired(dry_run: bool) -> None:
+    for directory in ALL_SKILL_DIRS:
+        for name in sorted(RETIRED):
+            path = directory / name
+            if os.path.lexists(path):
+                print(f"retire {path}")
+                if not dry_run:
+                    set_aside(path)
+
+
 def replace_stale_copies(dry_run: bool) -> None:
-    backup = HOME / ".local" / "share" / "skills-backup" / time.strftime("%Y%m%d-%H%M%S")
     for source in sorted((REPO / "skills").iterdir()):
         if source.name in NOT_FROM_HERE or not (source / "SKILL.md").is_file():
             continue
@@ -59,12 +88,7 @@ def replace_stale_copies(dry_run: bool) -> None:
             print(f"replace {dest}")
             if dry_run:
                 continue
-            if dest.is_symlink():
-                dest.unlink()
-            else:
-                saved = backup / directory.parent.name.lstrip(".") / source.name
-                saved.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(dest), str(saved))
+            set_aside(dest)
             dest.symlink_to(source)
 
 
@@ -91,6 +115,7 @@ def main() -> None:
     for directory in SKILL_DIRS:
         if not args.dry_run:
             directory.mkdir(parents=True, exist_ok=True)
+    remove_retired(args.dry_run)
     replace_stale_copies(args.dry_run)
     command = [sys.executable, str(REPO / "scripts" / "sync_agent_skills.py")]
     subprocess.run(command + (["--dry-run"] if args.dry_run else []), check=True)

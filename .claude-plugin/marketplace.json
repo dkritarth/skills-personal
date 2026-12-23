@@ -38,18 +38,6 @@
       "category": "agent-infra"
     },
     {
-      "name": "repo-wiki",
-      "description": "Generates and maintains a GitHub wiki from a repo's CLAUDE.md/README/AGENTS.md/docs plus a structure scan, stamps every page with its source commit for staleness detection, and installs a first-read pointer in both CLAUDE.md (Claude Code) and AGENTS.md (Codex and other agents) so exploring agents start from the wiki instead of a cold tree walk.",
-      "source": "./skills/repo-wiki",
-      "category": "agent-infra"
-    },
-    {
-      "name": "llm-harness",
-      "description": "Builds an evaluation harness around any LLM-dependent system: infers intent from its prompts/code, derives gradeable success criteria, generates golden + adversarial + holdout cases, wires the cheapest adequate grader, and reports a baseline accuracy number to iterate against.",
-      "source": "./skills/llm-harness",
-      "category": "agent-infra"
-    },
-    {
       "name": "freeflow",
       "description": "Publish self-contained HTML plans, mockups, and idea boards to a self-hosted Cloudflare Worker via the dkraft-publish CLI. Repository: https://github.com/dkritarth/FreeFlow",
       "source": "./skills/freeflow",
@@ -59,12 +47,6 @@
       "name": "academic-humanizer",
       "description": "Imported skill: academic-humanizer.",
       "source": "./skills/academic-humanizer",
-      "category": "imported"
-    },
-    {
-      "name": "agents-sdk",
-      "description": "Imported skill: agents-sdk.",
-      "source": "./skills/agents-sdk",
       "category": "imported"
     },
     {
@@ -85,57 +67,16 @@
       "source": "./skills/anthropics-skills",
       "strict": false,
       "skills": [
-        "./skills/algorithmic-art",
-        "./skills/brand-guidelines",
         "./skills/canvas-design",
-        "./skills/doc-coauthoring",
         "./skills/frontend-design",
-        "./skills/internal-comms",
-        "./skills/mcp-builder",
         "./skills/skill-creator",
-        "./skills/slack-gif-creator",
-        "./skills/theme-factory",
-        "./skills/web-artifacts-builder",
         "./skills/webapp-testing"
-      ]
-    },
-    {
-      "name": "claude-api",
-      "description": "Claude API and SDK documentation skill for building LLM-powered applications",
-      "source": "./skills/anthropics-skills",
-      "strict": false,
-      "skills": [
-        "./skills/claude-api"
       ]
     },
     {
       "name": "cloudflare",
       "description": "Imported skill: cloudflare.",
       "source": "./skills/cloudflare",
-      "category": "imported"
-    },
-    {
-      "name": "cloudflare-email-service",
-      "description": "Imported skill: cloudflare-email-service.",
-      "source": "./skills/cloudflare-email-service",
-      "category": "imported"
-    },
-    {
-      "name": "cloudflare-one",
-      "description": "Imported skill: cloudflare-one.",
-      "source": "./skills/cloudflare-one",
-      "category": "imported"
-    },
-    {
-      "name": "cloudflare-one-migrations",
-      "description": "Imported skill: cloudflare-one-migrations.",
-      "source": "./skills/cloudflare-one-migrations",
-      "category": "imported"
-    },
-    {
-      "name": "durable-objects",
-      "description": "Imported skill: durable-objects.",
-      "source": "./skills/durable-objects",
       "category": "imported"
     },
     {
@@ -147,10 +88,6 @@
     {
       "name": "mattpocock-skills",
       "skills": [
-        "./skills/deprecated/design-an-interface",
-        "./skills/deprecated/qa",
-        "./skills/deprecated/request-refactor-plan",
-        "./skills/deprecated/ubiquitous-language",
         "./skills/engineering/ask-matt",
         "./skills/engineering/code-review",
         "./skills/engineering/codebase-design",
@@ -164,13 +101,9 @@
         "./skills/engineering/resolving-merge-conflicts",
         "./skills/engineering/setup-matt-pocock-skills",
         "./skills/engineering/tdd",
-        "./skills/engineering/to-issues",
-        "./skills/engineering/to-prd",
         "./skills/engineering/triage",
         "./skills/in-progress/claude-handoff",
         "./skills/in-progress/loop-me",
-        "./skills/in-progress/wayfinder",
-        "./skills/in-progress/wizard",
         "./skills/in-progress/writing-beats",
         "./skills/in-progress/writing-fragments",
         "./skills/in-progress/writing-shape",
@@ -178,13 +111,10 @@
         "./skills/misc/migrate-to-shoehorn",
         "./skills/misc/scaffold-exercises",
         "./skills/misc/setup-pre-commit",
-        "./skills/personal/edit-article",
-        "./skills/personal/obsidian-vault",
         "./skills/productivity/grill-me",
         "./skills/productivity/grilling",
         "./skills/productivity/handoff",
-        "./skills/productivity/teach",
-        "./skills/productivity/writing-great-skills"
+        "./skills/productivity/teach"
       ],
       "source": "./skills/mattpocock-skills"
     },
@@ -192,24 +122,6 @@
       "name": "research-paper-writing",
       "description": "Imported skill: research-paper-writing.",
       "source": "./skills/research-paper-writing-skills/research-paper-writing",
-      "category": "imported"
-    },
-    {
-      "name": "sandbox-sdk",
-      "description": "Imported skill: sandbox-sdk.",
-      "source": "./skills/sandbox-sdk",
-      "category": "imported"
-    },
-    {
-      "name": "turnstile-spin",
-      "description": "Imported skill: turnstile-spin.",
-      "source": "./skills/turnstile-spin",
-      "category": "imported"
-    },
-    {
-      "name": "web-perf",
-      "description": "Imported skill: web-perf.",
-      "source": "./skills/web-perf",
       "category": "imported"
     },
     {

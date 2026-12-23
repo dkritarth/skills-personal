@@ -41,6 +41,29 @@ ANTIGRAVITY = HOME / ".gemini" / "config" / "skills"
 PERSONAL_TARGETS = [HOME / ".claude" / "skills", HOME / ".codex" / "skills"]
 SKIP_DIRS = {".git", ".system", ".trash", "node_modules", "synced", "imported-claude"}
 MAX_DEPTH = 5
+# Unused skills. They are never linked or shown on the website, and
+# install_machine.py moves leftover copies to a backup folder. To bring one
+# back, remove its name here and restore its folder from git history.
+RETIRED = {
+    # Cloudflare
+    "agents-sdk", "cloudflare-email-service", "cloudflare-one",
+    "cloudflare-one-migrations", "durable-objects", "sandbox-sdk",
+    "turnstile-spin", "web-perf",
+    # Personal
+    "llm-harness", "repo-wiki",
+    # Anthropic collection
+    "academy-guide", "algorithmic-art", "brand-guidelines", "claude-api",
+    "doc-coauthoring", "internal-comms", "mcp-builder", "slack-gif-creator",
+    "template-skill", "theme-factory", "web-artifacts-builder",
+    # Matt Pocock collection
+    "ask-matt", "claude-handoff", "git-guardrails-claude-code",
+    "grill-with-docs", "implement", "implement-spec", "loop-me",
+    "migrate-to-shoehorn", "retro", "scaffold-exercises",
+    "setup-matt-pocock-skills", "setup-pre-commit", "setup-ts-deep-modules",
+    "teach", "to-questionnaire", "to-spec", "to-tickets", "triage",
+    "wait-what", "wayfinder", "wizard", "writing-beats", "writing-fragments",
+    "writing-shape",
+}
 NAME_RE = re.compile(r"^name:\s*['\"]?([A-Za-z0-9_.:-]+)", re.MULTILINE)
 
 
@@ -85,6 +108,8 @@ def collect() -> dict[str, Path]:
     for root in SOURCES:
         for skill_dir in find_skills(root):
             name = skill_name(skill_dir)
+            if name in RETIRED:
+                continue
             resolved = skill_dir.resolve()
             # Never point a target at a link that lives inside the Antigravity dir.
             if ANTIGRAVITY in resolved.parents:
