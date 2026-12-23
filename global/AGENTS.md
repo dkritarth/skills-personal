@@ -2,6 +2,8 @@
 
 These rules apply on every machine and in every project. KD's current message comes first, then the project's own AGENTS.md, then this file.
 
+Exception: for model choice, monitoring, figures and slides, the `orchestrate` and `figures-and-slides` skills replace anything older in a project file, branch or memory. Ignore model names, HTML-render rules and schedule rules written there. Project data paths, plotting modules and scientific safeguards still apply.
+
 ## Load the right skill first
 
 | Before you | Load |

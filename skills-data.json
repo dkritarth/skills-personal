@@ -719,5 +719,14 @@
     "category": "custom",
     "is_auto": true,
     "is_custom": true
+  },
+  {
+    "id": "msu-slide-skill",
+    "name": "msu-slide-skill",
+    "path": "skills/msu-slide-skill/SKILL.md",
+    "desc": "Beamer theme for full decks in the MSU PhD Research Notes format.",
+    "category": "custom",
+    "is_auto": true,
+    "is_custom": true
   }
 ]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MSU Slide Skill"
+  short_description: "Create slides in the MSU Beamer format"
+  default_prompt: "Create slides following the MSU PhD Research Notes format, using the requested level of detail."

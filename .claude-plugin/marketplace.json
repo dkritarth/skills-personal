@@ -259,6 +259,12 @@
       "description": "One set of rules for plots, maps, table images, diagrams, slides and decks, with a 16:9 slide template.",
       "source": "./skills/figures-and-slides",
       "category": "writing"
+    },
+    {
+      "name": "msu-slide-skill",
+      "description": "Beamer theme for full decks in the MSU PhD Research Notes format.",
+      "source": "./skills/msu-slide-skill",
+      "category": "writing"
     }
   ]
 }
