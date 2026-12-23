@@ -1,28 +1,14 @@
 ---
 name: math
 version: 0.2.0
-description: Enforces structured mathematical proof formatting (Claim, Assumptions, Proof, Where Used) and runs symbolic and numeric verification on extracted sub-claims using SymPy.
+description: When the user asks to check, verify or write up a proof or derivation.
 license: MIT
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-disable-model-invocation: true
 ---
 
 # Math
 
-Mechanical proof verification and structural auditing for mathematical writeups.
-
-This skill extracts algebraic, numeric, and analytic sub-claims from proof drafts and checks them against SymPy to catch calculation bugs before submission.
-
-## When to use
-
-- Reviewing proof drafts containing algebraic expansions, trigonometric identities, summations, matrix operations, or inequality bounds.
-- Checking that a proof states all necessary assumptions upfront rather than introducing unstated premises mid-argument.
-
-## When not to use
-
-- Informal or philosophical arguments with no checkable symbolic math.
-- Complete formal verification in interactive theorem provers (Lean, Coq, Isabelle). This skill flags candidates for formal proofs but does not generate Lean code.
-- General prose edits. Delegate to `academic-humanizer`.
+Not for Lean or Coq proofs. Flag candidates for them instead.
 
 ## Process
 

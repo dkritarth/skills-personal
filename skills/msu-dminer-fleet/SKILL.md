@@ -2,7 +2,7 @@
 name: msu-dminer-fleet
 version: 1.1.0
 allowed-tools: [Read, Grep, Glob, Bash, AskUserQuestion]
-description: Route and run research compute tasks across MSU Dminer, DECS, ICER HPCC, and NCSA Delta. Use for compute placement, SSH access, human password/Duo handoff, tmux, and Slurm experiments on these systems; not for unrelated server administration.
+description: When the user mentions Dminer, D-1 to D-4, HPCC, Delta, Vista, DECS or Slurm, or wants to run or check something on a lab machine or cluster.
 ---
 
 # MSU DMiner Fleet

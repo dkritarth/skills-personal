@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing. Must always apply.
+description: Whenever you write prose someone will read, or the user says text sounds like AI.
 ---
 
 Edit text to remove AI patterns.

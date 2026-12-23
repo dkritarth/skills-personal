@@ -1,10 +1,9 @@
 ---
 name: writing
 version: 0.2.0
-description: Track manuscript draft revisions across sessions. Maintains an append-only journal (.writing-journal.md) backed by git history to compare planned edits against actual changes, surface trajectory drift, and keep research drafts aligned.
+description: When the user resumes a paper, thesis or proof draft that spans sessions, or asks where the draft is heading.
 license: MIT
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion]
-disable-model-invocation: true
 ---
 
 # Writing
@@ -12,23 +11,6 @@ disable-model-invocation: true
 Persistent intent tracking for research manuscripts and proof drafts across multiple editing sessions.
 
 This skill tracks forward intent via `.writing-journal.md`. At the start of every session, it inspects the journal and git diffs to generate a brief comparing where the draft was planned to go versus where recent edits actually went.
-
-## Comparison to other skills
-
-- `academic-humanizer` and `research-paper-writing`: Stateless single-pass prose editors. They refine clarity and tone for current text without tracking history across sessions. Use `writing` to plan and track direction, then hand text to `academic-humanizer` for prose polishing.
-- Retrospective diff tools: Summarize past commits after they happen. `writing` tracks future intent, checking git diffs against previously stated plans to catch unannounced changes in direction.
-
-## When to use
-
-- Resuming work on an existing paper, proof, or grant draft with an active `.writing-journal.md`.
-- Starting the first tracked session on a multi-session draft.
-- Checking whether planned edits match earlier intentions before making changes.
-
-## When not to use
-
-- Single-pass prose or grammar polish. Use `academic-humanizer`.
-- Drafting a completely new outline from scratch with no prior history.
-- Disposable one-off documents like emails or quick abstracts.
 
 ## Journal storage: `.writing-journal.md`
 
@@ -55,11 +37,3 @@ This skill tracks forward intent via `.writing-journal.md`. At the start of ever
    - For LaTeX compilation errors or bibliography format, use `latex`.
    - For symbolic and algebraic proof verification, use `math`.
 6. Record the session outcome by running `scripts/append_entry.sh <draft-root> "<what>" "<why>" "<direction>"` with specific, testable next steps.
-
-## Scripts
-
-Plain bash scripts located in `scripts/`:
-
-- `init_journal.sh <draft-root>`: Creates the journal file with header if absent.
-- `gather_context.sh <manuscript-path> [n-commits]`: Outputs the journal content and recent git diffs.
-- `append_entry.sh <draft-root> <what> <why> <direction>`: Appends an entry and fails if the journal file is missing.

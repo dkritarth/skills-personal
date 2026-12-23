@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Set up or refresh KD's skills and global agent rules on this machine.
+"""Set up or refresh personal skills and global agent rules on this machine.
 
 1. Replaces stale copies of personal skills in ~/.claude/skills and
    ~/.codex/skills with links to this repository. Old copies move to

@@ -3,7 +3,7 @@
     "id": "academic-humanizer",
     "name": "academic-humanizer",
     "path": "skills/academic-humanizer/SKILL.md",
-    "desc": "|",
+    "desc": "When the user asks to edit, polish or humanize a paper, thesis, rebuttal or grant proposal.",
     "category": "engineering",
     "is_auto": false,
     "is_custom": false
@@ -228,7 +228,7 @@
     "id": "freeflow-publish",
     "name": "freeflow-publish",
     "path": "skills/freeflow/SKILL.md",
-    "desc": "Publish self-contained HTML artifacts (plans, layouts, mockups, idea boards, dashboards) to a self-hosted Cloudflare Worker via the dkraft-publish CLI, returning a live shareable URL.",
+    "desc": "When the user asks to publish, host or share an HTML page, plan, mockup or dashboard as a link.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true,
@@ -238,7 +238,7 @@
     "id": "latex",
     "name": "latex",
     "path": "skills/latex/SKILL.md",
-    "desc": "Focused LaTeX utility for compile-error log triage, bibliography validation, and venue template setup. Identifies precise error source files and lines from engine logs.",
+    "desc": "When a LaTeX build fails, or the user asks to fix LaTeX errors, check a .bib file or start from a venue template.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -247,7 +247,7 @@
     "id": "llm-harness",
     "name": "llm-harness",
     "path": "skills/llm-harness/SKILL.md",
-    "desc": "Constructs an empirical evaluation suite for LLM components (prompts, tool chains, subagent workflows). Defines measurable assertions, test cases, and scoring metrics to benchmark accuracy.",
+    "desc": "When the user asks to test, benchmark or evaluate a prompt, agent or LLM pipeline.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -256,7 +256,7 @@
     "id": "markitdown-converter",
     "name": "markitdown-converter",
     "path": "skills/markitdown-converter/SKILL.md",
-    "desc": "Convert documents (PDF, Word, Excel, PowerPoint, HTML, etc.) to markdown using Microsoft's markitdown library, then read the markdown output instead of binary files",
+    "desc": "When you need to read a PDF, Word, Excel, PowerPoint or HTML file, or the user asks to convert one to markdown.",
     "category": "auto",
     "is_auto": true,
     "is_custom": false
@@ -265,7 +265,7 @@
     "id": "math",
     "name": "math",
     "path": "skills/math/SKILL.md",
-    "desc": "Enforces structured mathematical proof formatting (Claim, Assumptions, Proof, Where Used) and runs symbolic and numeric verification on extracted sub-claims using SymPy.",
+    "desc": "When the user asks to check, verify or write up a proof or derivation.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -616,7 +616,7 @@
     "id": "orchestrate",
     "name": "orchestrate",
     "path": "skills/orchestrate/SKILL.md",
-    "desc": "Pick the model for a piece of work by family, resolve its latest version live, and run delegates, lead threads and monitor threads in T3 Code.",
+    "desc": "When the user asks to delegate, orchestrate, use another model, start a new thread, get a second opinion, or monitor a job. Also before you pick a model or schedule a check yourself.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -625,7 +625,7 @@
     "id": "repo-wiki",
     "name": "repo-wiki",
     "path": "skills/repo-wiki/SKILL.md",
-    "desc": "Generates and synchronizes a GitHub wiki from project documentation, READMEs, CLAUDE.md, AGENTS.md, and codebase structure. Keeps documentation centralized and version-controlled.",
+    "desc": "When the user asks to create or update a GitHub wiki for a repo.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -661,7 +661,7 @@
     "id": "unslop",
     "name": "unslop",
     "path": "skills/unslop/SKILL.md",
-    "desc": "Cut AI tells from any writing. Must always apply.",
+    "desc": "Whenever you write prose someone will read, or the user says text sounds like AI.",
     "category": "auto",
     "is_auto": true,
     "is_custom": false
@@ -697,7 +697,7 @@
     "id": "writing",
     "name": "writing",
     "path": "skills/writing/SKILL.md",
-    "desc": "Track manuscript draft revisions across sessions. Maintains an append-only journal (.writing-journal.md) backed by git history to compare planned edits against actual changes, surface trajectory drift, and keep research drafts aligned.",
+    "desc": "When the user resumes a paper, thesis or proof draft that spans sessions, or asks where the draft is heading.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -706,7 +706,7 @@
     "id": "msu-dminer-fleet",
     "name": "msu-dminer-fleet",
     "path": "skills/msu-dminer-fleet/SKILL.md",
-    "desc": "Access MSU Dminer, DECS, ICER HPCC, and NCSA Delta; notify the human through the question tool for password/Duo login, reuse SSH connections, and run experiments through tmux and Slurm.",
+    "desc": "When the user mentions Dminer, D-1 to D-4, HPCC, Delta, Vista, DECS or Slurm, or wants to run or check something on a lab machine or cluster.",
     "category": "engineering",
     "is_auto": false,
     "is_custom": true
@@ -715,7 +715,7 @@
     "id": "figures-and-slides",
     "name": "figures-and-slides",
     "path": "skills/figures-and-slides/SKILL.md",
-    "desc": "One set of rules for plots, maps, table images, diagrams, slides and decks, with a 16:9 slide template.",
+    "desc": "When the user asks for a slide, deck, figure, plot, chart, map, table image, diagram or equation image, or asks to change one. Also when a report you are writing needs figures.",
     "category": "custom",
     "is_auto": true,
     "is_custom": true
@@ -724,7 +724,7 @@
     "id": "msu-slide-skill",
     "name": "msu-slide-skill",
     "path": "skills/msu-slide-skill/SKILL.md",
-    "desc": "Beamer theme for full decks in the MSU PhD Research Notes format.",
+    "desc": "When the user asks for a full Beamer deck or presentation in the MSU or PhD Research Notes style. For one slide use figures-and-slides.",
     "category": "custom",
     "is_auto": true,
     "is_custom": true

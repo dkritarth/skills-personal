@@ -1,7 +1,7 @@
 ---
 name: markitdown-converter
 version: 1.0.0
-description: Convert documents (PDF, Word, Excel, PowerPoint, HTML, etc.) to markdown using Microsoft's markitdown library, then read the markdown output instead of binary files
+description: When you need to read a PDF, Word, Excel, PowerPoint or HTML file, or the user asks to convert one to markdown.
 license: MIT
 compatibility: claude-code codex morphmind opencode
 allowed-tools: [Read, Write, Edit, Bash]

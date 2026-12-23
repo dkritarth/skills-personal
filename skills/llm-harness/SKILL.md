@@ -1,24 +1,13 @@
 ---
 name: llm-harness
 version: 0.2.0
-description: Constructs an empirical evaluation suite for LLM components (prompts, tool chains, subagent workflows). Defines measurable assertions, test cases, and scoring metrics to benchmark accuracy.
+description: When the user asks to test, benchmark or evaluate a prompt, agent or LLM pipeline.
 allowed-tools: [Read, Grep, Glob, Bash, Write, Edit]
-disable-model-invocation: true
 ---
 
 # LLM-Harness
 
-Empirical benchmark and evaluation harness construction for LLM prompts and pipelines.
-
-Replaces vague subjective assessments with reproducible test suites, golden sets, adversarial cases, and quantitative scoring metrics.
-
-## When to use
-
-- Measuring accuracy differences before and after modifying a prompt or system instruction.
-- Establishing test fixtures for agents and tool-calling functions.
-- Quantifying regression rates across model upgrades.
-
-Do not use if the project already has an existing evaluation suite (such as Promptfoo or LangSmith); extend the existing harness instead.
+If the project already has an evaluation suite, extend it.
 
 ## Process
 

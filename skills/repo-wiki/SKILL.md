@@ -1,16 +1,13 @@
 ---
 name: repo-wiki
 version: 0.2.0
-description: Generates and synchronizes a GitHub wiki from project documentation, READMEs, CLAUDE.md, AGENTS.md, and codebase structure. Keeps documentation centralized and version-controlled.
+description: When the user asks to create or update a GitHub wiki for a repo.
 allowed-tools: [Read, Grep, Glob, Bash, Write, Edit]
-disable-model-invocation: true
 ---
 
 # Repo-Wiki
 
 Distill repository documentation and architecture into a versioned GitHub wiki.
-
-Use this skill when onboarding to an unfamiliar codebase, centralizing scattered architectural notes, or setting up persistent reference documentation.
 
 ## GitHub wiki mechanics
 

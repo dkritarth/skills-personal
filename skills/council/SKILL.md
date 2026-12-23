@@ -1,6 +1,6 @@
 ---
 name: council
-description: Trigger this if the user says 'council'.
+description: When the user says 'council' or asks several models to review or weigh in.
 ---
 
 # Council

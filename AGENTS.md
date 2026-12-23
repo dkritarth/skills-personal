@@ -87,6 +87,9 @@ Every `SKILL.md` needs:
   `scripts/sync_fleet.sh`.
 - Do not set `disable-model-invocation` on a skill that `global/AGENTS.md`
   tells agents to load. The flag blocks them from loading it.
+- Write each `description` as a trigger ("When the user asks to ..."). It is
+  for the agent deciding whether to load the skill, not a summary.
+- Say "the user", never a name, and keep skills short.
 - Do not commit changes to the user's global `~/.claude/settings.json`
   from within this repo — marketplace registration there is a manual,
   separate step the user does themselves.

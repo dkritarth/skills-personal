@@ -1,30 +1,14 @@
 ---
 name: latex
 version: 0.2.0
-description: Focused LaTeX utility for compile-error log triage, bibliography validation, and venue template setup. Identifies precise error source files and lines from engine logs.
+description: When a LaTeX build fails, or the user asks to fix LaTeX errors, check a .bib file or start from a venue template.
 license: MIT
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-disable-model-invocation: true
 ---
 
 # LaTeX
 
 Targeted assistance for LaTeX compilation triage, BibTeX hygiene, and venue formatting.
-
-## Scope
-
-This skill covers three specific tasks:
-1. Parsing messy compiler logs down to the exact offending source file and line.
-2. Checking `.bib` files for duplicate keys and missing required citation fields.
-3. Setting up paper skeletons matching conference and journal submission standards.
-
-Do not use this skill for general conversational LaTeX tutorials or mathematical proof checking (use `math`).
-
-## When to use
-
-- A LaTeX build fails and produces an error log (`.log`).
-- Auditing citations and `.bib` records prior to submission.
-- Bootstrapping a manuscript template for target venues.
 
 ## Process
 
@@ -48,8 +32,3 @@ Flags duplicated citation keys and reports entries missing fields mandated by st
 
 ### 3. Venue templates
 Use `templates/generic-article/main.tex` as a clean starting point, or adapt specific venue templates under `templates/<venue>-<year>/`. Keep macro definitions minimal and separate from main content.
-
-## Scripts
-
-- `scripts/parse_log.py <compile.log>`: Standard library Python script for pinpointing LaTeX errors.
-- `scripts/bib_lint.py <file.bib>`: Standard library Python script for checking BibTeX entry integrity.

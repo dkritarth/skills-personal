@@ -1,10 +1,9 @@
 ---
 name: freeflow-publish
 version: 1.0.0
-description: Publish self-contained HTML artifacts (plans, layouts, mockups, idea boards, dashboards) to a self-hosted Cloudflare Worker via the dkraft-publish CLI, returning a live shareable URL.
+description: When the user asks to publish, host or share an HTML page, plan, mockup or dashboard as a link.
 repository: https://github.com/dkritarth/FreeFlow
 allowed-tools: [Read, Write, Edit, Bash]
-disable-model-invocation: true
 ---
 
 # FreeFlow Publish

@@ -1,77 +1,56 @@
 ---
 name: figures-and-slides
-version: 1.0.0
-description: KD's rules for every plot, map, chart, table image, diagram, slide and deck. Load before making or changing any visual, and before delegating one. Covers format, layout, colour, captions, slide style, deck story and the render check.
+version: 1.1.0
+description: When the user asks for a slide, deck, figure, plot, chart, map, table image, diagram or equation image, or asks to change one. Also when a report you are writing needs figures.
 ---
 
 # Figures and slides
 
-This is the only copy of these rules. KD has repeated most of them across many threads. Project files may add data paths or a house builder, but they do not override this file. KD's current message does.
+The user's message overrides this file. This file overrides project notes on format and style.
 
-Set `SKILL_DIR` to the folder that holds this file.
+## Format
 
-## Which format
-
-| KD asks for | Give |
+| Asked for | Deliver |
 |---|---|
-| A figure, plot, map or result | PNG, white background, readable once pasted into Google Slides |
-| "A slide" | One 16:9 PNG, 3840 x 2160. No Beamer header, footer or page number |
-| "A table" | A PNG of the table only, no heading or prose around it, plus the numbers as text in chat |
-| An equation or loss for a slide | PNG with the equation on top and every symbol defined below it |
-| A deck, presentation or meeting slides as a file | Beamer PDF, reusing the last deck's theme, plus one PNG per figure |
-| An addition to an existing Beamer deck | Native frames and TikZ that match the neighbouring frames, not pasted images |
+| Figure, plot, map, result | PNG, white background, readable when pasted into a slide |
+| A slide | One 16:9 PNG, 3840 x 2160, no header, footer or page number |
+| A table | PNG of the table only, plus the numbers as text in chat |
+| An equation | PNG, equation on top, every symbol defined below |
+| A deck or presentation file | Beamer PDF in the last deck's theme, plus one PNG per figure |
+| A change to a Beamer deck | Native frames and TikZ matching nearby frames, not pasted images |
 | An interactive demo | HTML |
 
-`html_render` may help explain something in chat. It never replaces the PNG.
+An inline HTML render may help explain. It never replaces the PNG.
 
 ## Before drawing
 
-1. If KD points to an earlier figure or deck, open it and match its layout, panels, colours and scales. If KD says "like before", find it before drawing anything.
-2. Reuse the project's plotting module or builder. Extend it rather than writing a one-off script.
-3. An outside screenshot is inspiration. Do not copy it exactly.
+- If the user points to an earlier figure, or says "like before", open it and match its layout, panels, colours and scales. Outside screenshots are inspiration only.
+- Extend the project's plotting module instead of writing a one-off script.
+- For weather or climate fields, read [references/weather.md](references/weather.md).
 
 ## Every figure
 
-- **Standalone.** Title, variable, units, region, date and valid time, model, lead and legend are readable on the image itself. Print the key values on it.
-- **Units.** Every map has a colourbar with units. One unit per quantity: K for temperature, m/s for wind.
-- **Same scale.** Panels, models, dates and sibling reports that will be compared share one colour scheme and one range. Zero change is white.
-- **Slide-sized.** Split tall or crowded figures into one PNG per region or model. Combine only when the same case is compared on one axis.
-- **Tight.** Little white space around or between panels. In matplotlib: `savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.05, facecolor="white")`.
-- **Plain labels.** Use names a newcomer understands. No internal codes, run IDs, variant numbers or step counts when an epoch or a name would do.
-- **No residue.** Leave out "not verified", budget tags, status stamps, tool names, people's names and "someone asked for this".
-- **Consistent type.** One font family. No clipped or overlapping text.
-
-## Weather results
-
-- Show fields as maps, not only numbers or bars. Give a global view and a regional zoom with coastlines, borders and the target outline in dark lines.
-- For an attack, show clean, perturbed and difference side by side. Cover the input at t0 and t0-6h, and the forecast at the target lead. Add intermediate leads when the question is how it evolves.
-- For wind, overlay clean arrows in black and perturbed arrows in orange. Do not plot a difference of directions.
-- For distributions, overlay clean and perturbed KDEs on one axis with the members as ticks or dots below. Add the target or fitted curve when it matters.
-- Plot raw values. Use a log axis when values span orders of magnitude.
+- Readable alone: title, variable, units, place, date and time, model, legend and key values are on the image.
+- Compared panels and reports share one colour scheme and range. Zero change is white. One unit per quantity.
+- One PNG per region or model when tall or crowded. Combine only to compare the same case on one axis.
+- Little white space: `savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.05, facecolor="white")`.
+- Plain names. No internal codes, run IDs, status stamps, "not verified" notes, tool names or credit for ideas.
+- One font family. Nothing clipped or overlapping.
+- Raw values, with a log axis when they span orders of magnitude.
 
 ## Slides
 
-Copy [assets/slide.tex](assets/slide.tex) for method, loss, architecture and concept slides, then build with `tectonic`. It carries the approved look: 16:9 white canvas, large dark green title, sans-serif math, rounded boxes, dark arrows, blue for frozen parts, red for trained parts, grey for data.
+Start from [assets/slide.tex](assets/slide.tex) for method, loss, architecture and concept slides. Blue is frozen, red is trained, grey is data.
 
-- One idea per slide. The figure leads, with one or two short lines of explanation. Put the diagram and its text on the same slide.
-- For an equation: a one-line intro, the equation, then one card per term saying what it is and what it asks for.
-- Write for a mixed audience that includes people outside machine learning. Use a picture before a formula. Keep optimiser-step plots for backup slides.
-- Title slides carry KD's name only, unless they say otherwise.
+- One idea per slide. The figure leads, with one or two short lines on the same slide.
+- For an equation, add one card per term: what it is and what it asks for.
+- Write for people outside the field. Picture before formula. Optimiser detail goes in backup.
+- Deck order: recap or problem, method, experiments, findings, conclusion, next steps. End each topic with its conclusion. Leave out failed attempts. The title slide names only the presenter.
 
-## Decks
+## Check
 
-Tell a story in this order: recap or problem, how the method works, experiments, findings, conclusion, next steps. End each topic with what was concluded. Leave out failed attempts unless KD wants them. Do not state whose idea something was.
+Open every rendered image or page and look at it at about 1000 px wide. Fix clipping, overlap, blank areas, missing units, mismatched scales, wrong dates and unreadable text. Check that the numbers are plausible and match the source.
 
-## Check before sending
+## Hand over
 
-1. Open every rendered PNG or PDF page and look at the whole image. A script that ran without errors is not a check.
-2. Look for clipped or overlapping text, blank areas, missing units, mismatched scales, a wrong date, and a missing panel.
-3. Check that the numbers are plausible and agree with the source file.
-4. Shrink it to about 1000 px wide. If you cannot read it, neither can the room.
-
-## Hand over in chat
-
-- Embed each image, then explain it in plain words: what is plotted, what each symbol or colour means, and what to take from it.
-- With more than one file, add a table: number, clickable file link, one-line caption.
-- Say which ones belong on slides.
-- When new results arrive for a figure KD already uses, redraw the same set without being asked.
+Embed each image in chat. Explain what is plotted, what each symbol and colour means, and the takeaway. For several files, add a table of number, clickable link and one-line caption, and say which belong on slides. Redraw the same set when new results arrive.

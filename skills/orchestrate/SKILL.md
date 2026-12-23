@@ -1,62 +1,43 @@
 ---
 name: orchestrate
-version: 3.0.0
-description: Choose which model does a piece of work and run delegates, lead (CAPTAIN) threads and monitor threads in T3 Code. Load before delegating, launching a thread, scheduling a check, or monitoring a job. Not needed for small tasks the current model can finish itself.
+version: 3.1.0
+description: When the user asks to delegate, orchestrate, use another model, start a new thread, get a second opinion, or monitor a job. Also before you pick a model or schedule a check yourself.
 ---
 
-# Orchestrate for T3 Code
+# Orchestrate
 
-KD's current message overrides this file. Pass any override on to children.
+The user's current message overrides this file. Pass overrides on to children.
 
 ## Pick the model
 
-Routes name a model family, never a version.
-
 | Work | Family | Provider | Effort |
 |---|---|---|---|
-| Lead threads, code, experiments, analysis, reports, figures, slides | Claude Opus | `claudeAgent` | `effort: medium` |
-| Talking with KD, briefings, catch-up threads, second opinions | GPT Astra | `codex` | `reasoningEffort: medium` |
-| Drafting prose: papers, proposals, emails, posts | Gemini | `antigravity_2`, then `antigravity` | `thought_level: high` |
-| Literature and web research | Gemini | same | `thought_level: high` |
-| Monitoring jobs, runs, CI and queues | Claude Haiku | `claudeAgent` | `effort: medium` |
+| Lead threads, code, experiments, analysis, reports, figures, slides | Claude Opus | Claude | medium |
+| Conversation, briefings, second opinions | GPT Astra | Codex | medium |
+| Drafting papers, proposals, emails, posts; literature and web research | Gemini | Antigravity | high |
+| Monitoring jobs, CI and queues | Claude Haiku | Claude | medium |
 
-### Resolve the latest version
+Resolve the version live every time:
 
-1. Call `orchestrator_capabilities`. The short list can omit models, so also call it with `search` set to the family name (`opus`, `astra`, `gemini`, `haiku`).
-2. Take the highest version in that family that the provider lists now. Example: with Opus 5.5 and 5.6 listed, use 5.6.
-   - A long number at the end of an ID is a date, not a version. `claude-opus-4-5-20251101` is Opus 4.5, so it is older than Opus 5.6.
-   - Gemini uses names. Helium replaced Hydrogen. If a newer name appears and you cannot tell which is newer, use Helium and mention it to KD.
-3. Set the model and effort explicitly in `target`. Never copy a model ID from this repo, a memory, a brief or an older thread, because those go stale.
-4. Name the model you resolved when you report the delegation.
+1. Call `orchestrator_capabilities`, then again with `search` set to the family name, because the short list omits models.
+2. Use the highest version listed. A long number ending an ID is a date: `claude-opus-4-5-20251101` is Opus 4.5. Gemini uses names: Helium replaced Hydrogen.
+3. Set model and effort explicitly in `target`. Never reuse an ID from a file, memory or old thread.
+4. Tell the user which model you used.
 
-### Limits
+GPT models review code but do not write it. Gemini does not make figures, slides or analysis. If a family is missing or out of quota, try its other provider instances, then tell the user and name the closest option. Switch unasked only if the user already said to, or a monitor would stop.
 
-- GPT models do not write or edit code. Astra may review code and report findings.
-- Gemini does not make figures, slides, analysis or experiment reports.
-- If a family is missing or out of quota, tell KD and name the closest option. Switch without asking only when KD has already said to work around quota, or when a monitor would otherwise stop.
+## Delegate or not
 
-## Do it yourself or delegate
+Do small, urgent or conversational work yourself, including a single plot, diagram or edit. Delegate long runs, full reports, parallel work and reviews.
 
-Do it yourself when the task is small, urgent or conversational, or when you already hold the context. One diagram, one plot and one edit are not delegations.
-
-Delegate long runs, full reports, independent parallel work and reviews. A brief states the goal, why it matters, paths, files the child owns, what is already decided, the reference to match, and the checks that prove it is done. Tell the child to load `figures-and-slides` for visuals and `unslop` for prose.
-
-Read the child's actual output before you pass it on. A child saying "done" is not evidence.
-
-For important results, get a review from a different family than the author: Astra reviews Opus work, Opus reviews Gemini and Astra work. Fix the findings, then report the scores or objections to KD.
+A brief gives the goal, paths, files the child owns, decisions already made, the reference to match, the skills to load, and the checks that prove it is done. Read the child's output before passing it on. Have a different family review important results, then fix the findings.
 
 ## Threads
 
-- **Lead (CAPTAIN).** Holds decisions, logic and results. No polling, schedules or log dumps. On start it writes a status file: done, missing, to run, to verify, approvals needed, and where each item runs.
-- **Separate work.** When KD asks for a new thread, launch one in the right project and on the right machine. Do not message an old thread instead.
-- **Titles.** Say what the thread is for, with its role: `CAPTAIN: baselines`, `Monitor: B4 training`.
-- **Polluted or very long thread.** Offer a handoff: write the state to a file, launch a fresh thread that reads it, then settle the old one.
-- **KD returns after a gap.** Start with what the thread is for, what finished, what is running, and what you need from them.
+- **Lead (CAPTAIN):** decisions and results only. No polling, schedules or logs. It starts with a status file: done, missing, to run, to verify, approvals needed.
+- **New thread requested:** launch one in the right project and machine. Do not message an old one instead.
+- **Title:** role and purpose, such as `Monitor: B4 training`.
+- **Bloated thread:** offer to write the state to a file and continue in a fresh thread.
+- **User returns after a gap:** say what the thread is for, what finished, what is running, and what you need.
 
-## Monitoring
-
-Read [references/monitoring.md](references/monitoring.md) before you watch any job longer than about 30 minutes. In short: a separate Haiku thread, one schedule, silence until something ends or breaks.
-
-## Protocol
-
-Task IDs, waits, retries, review rounds and missing MCP tools are covered in [references/t3-protocol.md](references/t3-protocol.md).
+Before watching any job longer than 30 minutes, read [references/monitoring.md](references/monitoring.md). For task IDs, waits, retries and missing tools, read [references/t3-protocol.md](references/t3-protocol.md).
