@@ -8,48 +8,30 @@ allowed-tools: [Read, Write, Edit, Bash]
 auto-invoke: ['\.pdf$', '\.docx?$', '\.xlsx?$', '\.pptx?$', '\.html?$']
 ---
 
-# Markitdown Converter Skill
+# Markitdown Converter
 
-Automatically convert documents to markdown before reading them. Supports PDFs, Word docs, Excel spreadsheets, PowerPoint presentations, HTML, and more.
+Convert binary documents to markdown before reading them. Do not read raw bytes.
 
 ## Setup
 
-Requires Python 3.10+ and the `markitdown` package.
+Requires Python 3.10+ and `pip install markitdown`. Optional packages:
+- Audio transcription: `pip install "markitdown[audio]"` (requires ffmpeg).
+- YouTube transcription: `pip install "markitdown[youtube]"`.
+- Office formats (doc, ppt): LibreOffice (system package).
+
+## Convert
+
+Run `scripts/convert.py` to write markdown to stdout or a cached `.md` file alongside the source (`<name>.converted.md`). Read the result with the Read tool. Do not commit generated markdown files unless asked.
 
 ```bash
-pip install markitdown
-```
-
-Optional dependencies for specific formats:
-- **Audio transcription**: `pip install "markitdown[audio]"` (requires ffmpeg)
-- **YouTube transcription**: `pip install "markitdown[youtube]"`
-- **Office formats (doc, ppt)**: LibreOffice (system package)
-
-## How It Works
-
-When any tool needs to inspect a binary document format (PDF, DOCX, XLSX, PPTX, HTML):
-
-1. Instead of reading raw bytes, run `markitdown` via the conversion script
-2. The script outputs clean markdown to stdout or a cached `.md` file alongside the original
-3. Read the markdown output using the standard Read tool
-4. Do not commit generated markdown files unless explicitly asked
-
-## Conversion Script
-
-Use `scripts/convert.py` to convert files:
-
-```bash
-# Convert to stdout
 python3 scripts/convert.py path/to/document.pdf
-
-# Convert to file (defaults to <name>.converted.md alongside source)
 python3 scripts/convert.py path/to/document.docx -o output.md
-
-# Convert with LLM-enhanced image descriptions (requires OPENAI_API_KEY)
 python3 scripts/convert.py path/to/slides.pptx --use-llm
 ```
 
-## Supported Formats
+`--use-llm` requires `OPENAI_API_KEY` and generates descriptions for embedded images instead of placeholder text.
+
+## Supported formats
 
 | Extension | Format | Engine |
 |-----------|--------|--------|
@@ -63,8 +45,8 @@ python3 scripts/convert.py path/to/slides.pptx --use-llm
 | `.zip` | Archives | extracts and converts contents |
 | `.mp3`, `.wav` | Audio (speech-to-text) | speech_recognition |
 
-## Best Practices
+## Limits
 
-- **Large PDFs**: If a PDF is > 50 pages, convert specific page ranges if supported, or grep the converted markdown rather than reading the whole file into context.
-- **Spreadsheets**: MarkItDown formats sheets as markdown tables. Very wide tables may wrap awkwardly; consider querying specific columns or rows if needed.
-- **Images in documents**: By default, embedded images produce placeholder text. Pass `--use-llm` if image contents (diagrams, charts) are essential to the task.
+- PDFs over 50 pages: convert specific page ranges if supported, or grep the converted markdown instead of reading the whole file.
+- Wide spreadsheets: query specific columns or rows when markdown tables wrap awkwardly.
+- Embedded images: pass `--use-llm` only when diagrams or charts are required.

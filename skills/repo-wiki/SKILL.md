@@ -7,45 +7,37 @@ allowed-tools: [Read, Grep, Glob, Bash, Write, Edit]
 
 # Repo-Wiki
 
-Distill repository documentation and architecture into a versioned GitHub wiki.
+A GitHub wiki is a separate Git repository at `<repo-url>.wiki.git`. Store pages as Markdown files at the wiki root. Filenames become page titles (for example, `Architecture.md` displays as "Architecture"). Enable wikis before cloning with `gh repo edit --enable-wiki`.
 
-## GitHub wiki mechanics
+## 1. Read source files
 
-A GitHub wiki is an independent Git repository hosted at `<repo-url>.wiki.git`.
-Pages are Markdown files placed at the wiki root:
-- `Home.md`: Primary entry point and navigation index.
-- Filenames map directly to page titles (for example, `Architecture.md` displays as "Architecture").
-- Enable wikis under repository settings before cloning (`gh repo edit --enable-wiki`).
+Read existing documentation in this order:
+1. `CLAUDE.md` and `AGENTS.md`
+2. `README.md` and `docs/`
+3. `ARCHITECTURE.md` and `PLAN.md`
+4. Package manifests (`package.json`, `Cargo.toml`, `pyproject.toml`) and directory layout
 
-## Process
+Ground every statement in source files. Do not invent conventions or unverified facts.
 
-### 1. Gather reference sources
-Read existing documentation in priority order:
-- `CLAUDE.md` and `AGENTS.md`
-- `README.md` and `docs/`
-- Architecture notes (`ARCHITECTURE.md`, `PLAN.md`)
-- Package manifests (`package.json`, `Cargo.toml`, `pyproject.toml`) and directory layout.
-
-Do not invent conventions or unverified facts. Ground all statements in source files.
-
-### 2. Clone the wiki repository
-Clone into a temporary workspace:
+## 2. Clone the wiki
 
 ```bash
 git clone https://github.com/<owner>/<repo>.wiki.git /tmp/wiki
 ```
 
-If the clone fails with HTTP 404, verify the wiki feature is enabled on the remote repository and initialize `Home.md` through the GitHub web UI or API.
+If cloning fails with HTTP 404, confirm wikis are enabled on the remote and initialize `Home.md` through the GitHub web UI or API.
 
-### 3. Generate structured pages
-Create or update key pages:
-- `Home.md`: Project summary, quick reference links, page directory, and source commit hash.
-- `Architecture.md`: Component layout, data flow, and directory structure.
-- `Setup.md`: Prerequisites, installation steps, build commands, and test suites.
-- `Conventions.md`: Code style guidelines, commit rules, and branch workflows.
+## 3. Write pages
 
-### 4. Push updates
-Review diffs, commit changes with clear summaries, and push to the wiki remote:
+Create or update these root pages:
+- `Home.md`: project summary, quick reference links, page directory, and source commit hash.
+- `Architecture.md`: component layout, data flow, and directory structure.
+- `Setup.md`: prerequisites, installation steps, build commands, and test suites.
+- `Conventions.md`: code style, commit rules, and branch workflows.
+
+## 4. Commit and push
+
+Review the diff, then commit and push to the wiki remote:
 
 ```bash
 git -C /tmp/wiki add -A
