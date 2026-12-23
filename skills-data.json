@@ -616,7 +616,7 @@
     "id": "orchestrate",
     "name": "orchestrate",
     "path": "skills/orchestrate/SKILL.md",
-    "desc": "Route T3 Code agent workflows using Kritarth's account priority, model limits, and reasoning preferences. Use for delegation or complex workflow coordination; routine tasks need no Opus consultation.",
+    "desc": "Pick the model for a piece of work by family, resolve its latest version live, and run delegates, lead threads and monitor threads in T3 Code.",
     "category": "custom",
     "is_auto": false,
     "is_custom": true
@@ -709,6 +709,15 @@
     "desc": "Access MSU Dminer, DECS, ICER HPCC, and NCSA Delta; notify the human through the question tool for password/Duo login, reuse SSH connections, and run experiments through tmux and Slurm.",
     "category": "engineering",
     "is_auto": false,
+    "is_custom": true
+  },
+  {
+    "id": "figures-and-slides",
+    "name": "figures-and-slides",
+    "path": "skills/figures-and-slides/SKILL.md",
+    "desc": "One set of rules for plots, maps, table images, diagrams, slides and decks, with a 16:9 slide template.",
+    "category": "custom",
+    "is_auto": true,
     "is_custom": true
   }
 ]

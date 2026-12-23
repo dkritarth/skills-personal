@@ -79,6 +79,14 @@ Every `SKILL.md` needs:
   scoped to real recurring pain points.
 - Do not touch files outside `skills-marketplace/` from this repo's
   context.
+- Do not pin model versions in any skill. Name the family and let
+  `orchestrate` look up the latest version.
+- Do not copy figure, slide or model-routing rules into other files. They live
+  in `skills/figures-and-slides` and `skills/orchestrate`. Rules for all
+  projects live in `global/AGENTS.md`. Edit those and run
+  `scripts/sync_fleet.sh`.
+- Do not set `disable-model-invocation` on a skill that `global/AGENTS.md`
+  tells agents to load. The flag blocks them from loading it.
 - Do not commit changes to the user's global `~/.claude/settings.json`
   from within this repo — marketplace registration there is a manual,
   separate step the user does themselves.

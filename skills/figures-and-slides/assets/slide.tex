@@ -1,0 +1,65 @@
+% One 16:9 slide for Google Slides. Copy this file, edit it, then run:
+%   tectonic slide.tex
+%   pdftoppm -png -singlefile -scale-to-x 3840 -scale-to-y 2160 slide.pdf slide
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath,amssymb,sansmath,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\sansmath
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+\definecolor{ink}{HTML}{27313A}
+\definecolor{title}{RGB}{24,69,59}
+\definecolor{accent}{RGB}{190,60,40}      % trained parts, the main term
+\definecolor{accentfill}{HTML}{F8E4DF}
+\definecolor{frozen}{HTML}{3B5B7A}        % frozen parts
+\definecolor{frozenfill}{HTML}{E3EAF2}
+\definecolor{datafill}{HTML}{F2F2F2}      % data and arrays
+\definecolor{muted}{HTML}{5A636B}
+
+\tikzset{
+  every node/.style={text=ink},
+  box/.style={draw=ink, rounded corners=4pt, align=center, inner sep=8pt,
+              fill=white, font=\large, line width=0.8pt, minimum height=1.5cm},
+  data/.style={box, fill=datafill},
+  frozen/.style={box, fill=frozenfill, draw=frozen, line width=1.3pt},
+  trained/.style={box, fill=accentfill, draw=accent, line width=1.6pt},
+  flow/.style={-{Stealth[length=3.2mm]}, line width=1.2pt, draw=ink},
+  slidetitle/.style={font=\huge\bfseries, text=title, anchor=north west},
+  lead/.style={font=\Large, text=muted, anchor=north west},
+  card/.style={draw=gray!60, rounded corners=4pt, fill=gray!5, inner sep=10pt,
+               anchor=north west, align=left, text width=6.4cm,
+               minimum height=4.2cm, font=\large},
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox[fill=white] (0,0) rectangle (24,13.5);
+
+  \node[slidetitle] at (0.6,13.0) {One plain sentence that states the point};
+  \node[lead] at (0.6,11.8) {One short line that says what the reader is looking at.};
+
+  % Diagram: grey = data, blue = frozen, red = trained
+  \node[data]    (x) at (3.2,8.9)  {\textbf{Input} $x$\\what it is};
+  \node[trained] (r) at (9.2,8.9)  {\textbf{Trained model} $r_\theta$\\what it does};
+  \node[frozen]  (g) at (15.4,8.9) {\textbf{Frozen model} $G$\\what it does};
+  \node[data]    (y) at (20.9,8.9) {\textbf{Output} $y$\\what it is};
+  \draw[flow] (x) -- (r);
+  \draw[flow] (r) -- (g);
+  \draw[flow] (g) -- (y);
+
+  % One card per term. Define every symbol.
+  \node[card, draw=accent, line width=1.2pt] at (0.6,6.4)
+    {\textbf{1. First term}\\[6pt] $L_1 = (y - y^{*})^2$\\[6pt]
+     $y^{*}$: the target.\\ Asks the output to reach the target.};
+  \node[card] at (8.4,6.4)
+    {\textbf{2. Second term}\\[6pt] $P = \operatorname{mean}(\Delta x^2)$\\[6pt]
+     $\Delta x$: the change to the input.\\ Keeps the change small.};
+  \node[card] at (16.2,6.4)
+    {\textbf{3. Third term}\\[6pt] $\lambda$: its weight.\\[6pt]
+     Say in simple words what it asks for.};
+
+  \node[font=\normalsize, text=muted, anchor=south west] at (0.6,0.4)
+    {Region, date and time, model, lead. Source of the numbers.};
+\end{tikzpicture}
+\end{document}

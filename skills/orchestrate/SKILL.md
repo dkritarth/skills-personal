@@ -1,59 +1,60 @@
 ---
 name: orchestrate
-version: 2.1.0
-description: Route T3 Code agent workflows using Kritarth's account priority, model limits, and reasoning preferences. Use for delegation or complex workflow coordination; routine tasks need no Opus consultation.
-allowed-tools: [Agent, Read, Grep, Glob, Bash, "mcp__t3_code__*"]
-disable-model-invocation: true
+version: 3.0.0
+description: Choose which model does a piece of work and run delegates, lead (CAPTAIN) threads and monitor threads in T3 Code. Load before delegating, launching a thread, scheduling a check, or monitoring a job. Not needed for small tasks the current model can finish itself.
 ---
 
 # Orchestrate for T3 Code
 
-Account-aware T3 delegation replaces PLAN.md's generic model tiers.
+KD's current message overrides this file. Pass any override on to children.
 
-## When to use
+## Pick the model
 
-Apply when orchestrating or delegating work in T3 Code.
+Routes name a model family, never a version.
 
-## When not to use
+| Work | Family | Provider | Effort |
+|---|---|---|---|
+| Lead threads, code, experiments, analysis, reports, figures, slides | Claude Opus | `claudeAgent` | `effort: medium` |
+| Talking with KD, briefings, catch-up threads, second opinions | GPT Astra | `codex` | `reasoningEffort: medium` |
+| Drafting prose: papers, proposals, emails, posts | Gemini | `antigravity_2`, then `antigravity` | `thought_level: high` |
+| Literature and web research | Gemini | same | `thought_level: high` |
+| Monitoring jobs, runs, CI and queues | Claude Haiku | `claudeAgent` | `effort: medium` |
 
-Outside T3 Code, follow the current environment's delegation rules.
+### Resolve the latest version
 
-## Routing policy
+1. Call `orchestrator_capabilities`. The short list can omit models, so also call it with `search` set to the family name (`opus`, `astra`, `gemini`, `haiku`).
+2. Take the highest version in that family that the provider lists now. Example: with Opus 5.5 and 5.6 listed, use 5.6.
+3. Set the model and effort explicitly in `target`. Never copy a model ID from this repo, a memory, a brief or an older thread, because those go stale.
+4. Name the model you resolved when you report the delegation.
 
-Conversation instructions override this policy, including earlier model-specific high-reasoning requests. Propagate overrides to children.
+### Limits
 
-```yaml
-routes: # Verified against T3 Code orchestrator_capabilities, 2026-11-24.
-  orchestrator:
-    providerInstanceId: claudeAgent
-    model: claude-opus-5-5
-    options: {effort: medium}
-  implementation:
-    providerInstanceId: codex
-    model: gpt-6.2-sol
-    options: {reasoningEffort: medium} # High (or higher) is also permitted when useful.
-  routine:
-    providerInstanceIds: [antigravity, antigravity_2]
-    model: gemini-4-hydrogen
-    options: {thought_level: high} # Always high.
-  research:
-    providerInstanceIds: [antigravity, antigravity_2]
-    model: gemini-4-hydrogen
-    options: {thought_level: high} # Always high.
-```
+- GPT models do not write or edit code. Astra may review code and report findings.
+- Gemini does not make figures, slides, analysis or experiment reports.
+- If a family is missing or out of quota, tell KD and name the closest option. Switch without asking only when KD has already said to work around quota, or when a monitor would otherwise stop.
 
-- Opus coordinates complex workflows, instructs workers, and resolves exceptionally difficult questions. Existing Opus parents coordinate directly; other parents delegate one Opus coordinator when needed. Routine work goes straight to workers. The parent model cannot be changed by this skill.
-- Sol edits codebases, implements, debugs, and validates. Opus delegates execution to Sol.
-- Gemini 4 Hydrogen (high) handles charts, reports, datasets, authorized GitHub updates/pushes, repetitive workflows, monitoring, internet lookup, source verification, and research. Prefer the first available Antigravity instance. Route codebase implementation to Sol.
-- Before Gemini 4 Hydrogen (high) monitors HPCC, load `msu-dminer-fleet` and its `references/hpcc.md`; use verified hosts and job IDs.
-- Long monitoring (HPCC jobs, gates, arrays) runs in a separate top-level monitor thread, never in the lead thread. The lead commits a brief (jobs, acceptance checks, pre-decided rules, approved submissions, file ownership, lead thread id) and starts the thread with `t3_thread_launch` (Gemini 4 Hydrogen, `thought_level: high`). The monitor thread owns its `schedule_task` bound to itself, messages the lead once with `t3_thread_send` (`mode: "queue"`) when everything ends, and earlier only for blocking events. The lead never messages it; to change the plan, delete its schedule and launch a new thread.
-- Only these models are allowed by default. Claude uses only Opus 5.5; OpenCode and other providers require a user override.
-- If multiple Codex or Antigravity instances appear in `orchestrator_capabilities`, fall back across available instances on quota/access failure without duplicating active tasks. Report unavailable routes; do not substitute unlisted models.
+## Do it yourself or delegate
 
-## Execution
+Do it yourself when the task is small, urgent or conversational, or when you already hold the context. One diagram, one plot and one edit are not delegations.
 
-1. Call `orchestrator_capabilities`; verify accounts, availability, models, and options. Set model and effort explicitly (`effort` for Claude, `reasoningEffort` for Codex, `thought_level` for Antigravity).
-2. Use T3 `delegate_task` for account-specific GPT and cross-provider work. Supply the goal, paths, edit scope, policy/overrides, deliverables, and checks. Parallelize independent work with separate file ownership; serialize dependencies.
-3. Verify artifacts and checks before integrating. For task tracking, review rounds, or missing MCP tools, read [references/t3-protocol.md](references/t3-protocol.md).
+Delegate long runs, full reports, independent parallel work and reviews. A brief states the goal, why it matters, paths, files the child owns, what is already decided, the reference to match, and the checks that prove it is done. Tell the child to load `figures-and-slides` for visuals and `unslop` for prose.
 
-Keep task IDs in workflow context; this skill stores no persistent state.
+Read the child's actual output before you pass it on. A child saying "done" is not evidence.
+
+For important results, get a review from a different family than the author: Astra reviews Opus work, Opus reviews Gemini and Astra work. Fix the findings, then report the scores or objections to KD.
+
+## Threads
+
+- **Lead (CAPTAIN).** Holds decisions, logic and results. No polling, schedules or log dumps. On start it writes a status file: done, missing, to run, to verify, approvals needed, and where each item runs.
+- **Separate work.** When KD asks for a new thread, launch one in the right project and on the right machine. Do not message an old thread instead.
+- **Titles.** Say what the thread is for, with its role: `CAPTAIN: baselines`, `Monitor: B4 training`.
+- **Polluted or very long thread.** Offer a handoff: write the state to a file, launch a fresh thread that reads it, then settle the old one.
+- **KD returns after a gap.** Start with what the thread is for, what finished, what is running, and what you need from them.
+
+## Monitoring
+
+Read [references/monitoring.md](references/monitoring.md) before you watch any job longer than about 30 minutes. In short: a separate Haiku thread, one schedule, silence until something ends or breaks.
+
+## Protocol
+
+Task IDs, waits, retries, review rounds and missing MCP tools are covered in [references/t3-protocol.md](references/t3-protocol.md).

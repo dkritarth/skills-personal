@@ -33,7 +33,7 @@
     },
     {
       "name": "orchestrate",
-      "description": "T3 Code routing with Opus 5.5 coordination, GPT-6.2 Sol implementation, and Gemini 4 Hydrogen (high) for routine work, monitoring, and research.",
+      "description": "Pick the model for a piece of work by family, resolve its latest version live, and run delegates, lead threads and monitor threads in T3 Code.",
       "source": "./skills/orchestrate",
       "category": "agent-infra"
     },
@@ -252,6 +252,12 @@
       "name": "technical-writing",
       "description": "Write and review clear technical documentation using Diataxis, Google style, STE, and Global English rules.",
       "source": "./skills/technical-writing",
+      "category": "writing"
+    },
+    {
+      "name": "figures-and-slides",
+      "description": "One set of rules for plots, maps, table images, diagrams, slides and decks, with a 16:9 slide template.",
+      "source": "./skills/figures-and-slides",
       "category": "writing"
     }
   ]
