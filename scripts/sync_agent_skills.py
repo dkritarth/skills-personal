@@ -45,6 +45,11 @@ MAX_DEPTH = 5
 # install_machine.py moves leftover copies to a backup folder. To bring one
 # back, remove its name here and restore its folder from git history.
 RETIRED = {
+    # Caveman, which made replies too clipped to follow
+    "cavecrew", "caveman", "caveman-commit", "caveman-compress",
+    "caveman-discover", "caveman-evidence-review", "caveman-explore",
+    "caveman-help", "caveman-learn", "caveman-manage", "caveman-optimize",
+    "caveman-review", "caveman-setup", "caveman-stats",
     # Cloudflare
     "agents-sdk", "cloudflare-email-service", "cloudflare-one",
     "cloudflare-one-migrations", "durable-objects", "sandbox-sdk",

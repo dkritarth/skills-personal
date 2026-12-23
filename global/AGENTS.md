@@ -11,7 +11,7 @@ Before starting, load every skill whose description matches the task. Most often
 - Lead with the answer, then evidence, recommendation and what is uncertain.
 - Use simple words. Assume calculus and machine learning, and explain other fields.
 - Define every symbol, acronym, metric and coined name at first use. Prefer plain names to codes like "variant 2a".
-- Short means fewer points, not missing explanation. Terse modes still keep definitions, units, reasons and status.
+- Short means fewer points, not missing explanation. Write full sentences, and keep definitions, units, reasons and status.
 - Put requested explanations, equations and figures in the chat, not only in a file.
 - Write math as LaTeX (`$...$`, `$$...$$`) with standard commands, no paper macros, no HTML.
 - In proofs, show every step and name the rule. If the user is copying by hand, give one step and wait for "next".

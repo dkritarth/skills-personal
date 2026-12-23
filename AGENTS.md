@@ -6,7 +6,7 @@ Instructions for AI coding agents working in this repo.
 
 This repo is a personal Claude Code plugin marketplace: a small, curated
 set of fine-tuned skills (LATEX, WRITING, MATH, and future additions) that
-I install the same way I install `caveman` and other plugin marketplaces in
+I install the same way I install other plugin marketplaces in
 `~/.claude`. See `PLAN.md` for the finalized concept, rationale, and
 skill-by-skill specs — read it before making structural changes.
 
@@ -27,8 +27,7 @@ skills-marketplace/
 └── README.md
 ```
 
-Mirror `~/.claude/plugins/marketplaces/caveman`'s layout, not a flat
-submodule layout — each skill lives directly in this repo, not as a git
+Do not use a flat submodule layout. Each skill lives directly in this repo, not as a git
 submodule.
 
 ## SKILL.md conventions
