@@ -7,18 +7,18 @@ allowed-tools: [Read, Grep, Glob, Bash, Write, Edit]
 
 # LLM-Harness
 
-If the project already has an evaluation suite, extend it.
+Extend the project's evaluation suite if one exists.
 
-## Process
+## 1. Document intent and constraints
 
-### 1. Infer system intent and constraints
-Read target prompts, tool definitions, and pipeline code. Document three core parameters:
-- **Task specification**: Exact expected output for the step.
-- **Variable inputs**: Dynamic variables passed into the prompt across invocations.
-- **Failure modes**: Concrete errors to defend against (hallucinated JSON keys, dropped constraints, unhandled edge cases).
+Read the target prompts, tool definitions, and pipeline code. Record three items:
+- Task specification: expected output for the step.
+- Variable inputs: dynamic variables passed into the prompt.
+- Failure modes: concrete errors to catch, such as hallucinated JSON keys, dropped constraints, or unhandled edge cases.
 
-### 2. Select grading strategies
-Choose evaluation mechanisms based on output types:
+## 2. Select grading strategies
+
+Pick a grading strategy for each output format:
 
 | Output format | Verification mode | Evaluation implementation |
 |---------------|-------------------|---------------------------|
@@ -26,11 +26,13 @@ Choose evaluation mechanisms based on output types:
 | Code or query | Deterministic assertion | Syntax parsing, test suite execution, dry-run compile |
 | Structured prose | Rubric matching | Criteria checklists, semantic embeddings, bounded assertion tests |
 
-### 3. Generate the test dataset
-Build a JSONL or CSV test fixture containing at least:
-- 10 standard baseline inputs representing normal operation.
-- 5 boundary or edge cases (empty fields, max token lengths, special characters).
-- 5 adversarial cases specifically targeting known failure modes.
+## 3. Build the test dataset
 
-### 4. Run baseline and report metrics
-Execute the harness against current model prompts, record per-case passes and failures, and generate a baseline accuracy summary table before making revisions.
+Create a JSONL or CSV fixture with at least:
+- 10 standard baseline inputs.
+- 5 boundary or edge cases (empty fields, max token lengths, special characters).
+- 5 adversarial cases targeting known failure modes.
+
+## 4. Run baseline and report
+
+Run the harness against the current prompts. Record per-case passes and failures. Output a baseline accuracy summary table before changing any prompt.

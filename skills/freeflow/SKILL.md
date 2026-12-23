@@ -8,60 +8,34 @@ allowed-tools: [Read, Write, Edit, Bash]
 
 # FreeFlow Publish
 
-Publish a self-contained HTML file to your self-hosted FreeFlow edge Worker via `dkraft-publish` and return the live URL.
+Publish a single self-contained HTML file to a FreeFlow edge Worker with `dkraft-publish` and return the live URL. Source: [https://github.com/dkritarth/FreeFlow](https://github.com/dkritarth/FreeFlow).
 
-GitHub repository: [https://github.com/dkritarth/FreeFlow](https://github.com/dkritarth/FreeFlow)
+## 1. Check the HTML file
 
-## 0. Prerequisites
+Put all CSS and JS inline or load them from a CDN. FreeFlow serves raw HTML from Workers KV with no build step and no relative local assets. Confirm the `.html` file exists on disk and has no broken relative asset paths.
 
-Verify you have access to a deployed FreeFlow Worker.
-If `DK_PUBLISH_URL` is unset, see the setup guide in [FreeFlow README](https://github.com/dkritarth/FreeFlow#quick-start). Deploy the Worker first before using this publish flow.
+When generating a new HTML file, read [references/template-patterns.md](references/template-patterns.md) for layout components.
 
-## 1. Verify the HTML draft
+## 2. Check credentials
 
-A publishable draft is a single `.html` file with all CSS and JS either inline or loaded from a CDN. FreeFlow serves raw HTML directly from Workers KV without a build step or relative local asset directory.
-
-- If starting from scratch, generate the HTML file first.
-- See `references/template-patterns.md` for standard layout components (sticky table of contents, status badges, progress meters, and collapsible details).
-- Completion check: the target `.html` file exists on disk and contains no broken relative asset paths.
-
-## 2. Verify environment credentials
-
-The shell running the CLI requires two environment variables:
-
-- `DK_PUBLISH_KEY`: the Worker API bearer token (`SECRET_API_KEY`).
-- `DK_PUBLISH_URL`: the Worker endpoint, for example `https://freeflow.<account>.workers.dev`.
-
-Check presence before running:
+Verify that `DK_PUBLISH_KEY` (`SECRET_API_KEY` bearer token) and `DK_PUBLISH_URL` (for example `https://freeflow.<account>.workers.dev`) are set:
 
 ```bash
 test -n "$DK_PUBLISH_KEY" && test -n "$DK_PUBLISH_URL" && echo "Credentials configured"
 ```
 
-If either variable is missing, stop and prompt the user to set them. Never log or echo the actual secret key.
+If `DK_PUBLISH_URL` is unset, point the user to the [FreeFlow README](https://github.com/dkritarth/FreeFlow#quick-start) to deploy the Worker first. If either variable is missing, stop and ask the user to set it. Never log or echo the secret key.
 
 ## 3. Publish
 
-Run the publisher CLI via npx:
+Run the CLI:
 
 ```bash
 npx freeflow-dkraft-publisher path/to/file.html
 ```
 
-Or invoke global installation if present:
+If installed globally, run `dkraft-publish path/to/file.html`. To require a numeric PIN, run `npx freeflow-dkraft-publisher path/to/file.html --secure 1234`.
 
-```bash
-dkraft-publish path/to/file.html
-```
+Confirm the CLI exits 0 and prints `https://<domain>/d/<id>`. Return that URL directly to the user.
 
-To gate access behind a numeric PIN code, add `--secure <pin>`:
-
-```bash
-npx freeflow-dkraft-publisher path/to/file.html --secure 1234
-```
-
-Completion check: the CLI exits 0 and prints the live URL (`https://<domain>/d/<id>`). Return this URL directly to the user.
-
-## 4. Troubleshooting
-
-If the upload fails, check `references/troubleshooting.md` to match the exact error string and apply its fix.
+If the upload fails, read [references/troubleshooting.md](references/troubleshooting.md) to match the exact error string and apply its fix.

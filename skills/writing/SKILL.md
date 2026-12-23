@@ -8,32 +8,22 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion]
 
 # Writing
 
-Persistent intent tracking for research manuscripts and proof drafts across multiple editing sessions.
+Track a manuscript's planned direction in `<draft-root>/.writing-journal.md`, committed in the paper repository.
 
-This skill tracks forward intent via `.writing-journal.md`. At the start of every session, it inspects the journal and git diffs to generate a brief comparing where the draft was planned to go versus where recent edits actually went.
+## Journal rules
 
-## Journal storage: `.writing-journal.md`
-
-- Location: `<draft-root>/.writing-journal.md` directly alongside the manuscript. Keep it in git with the paper repository.
-- Format: Append-only markdown. Entries follow `reference/journal-entry-template.md`:
-  - ISO-8601 UTC timestamp heading.
-  - What changed: one sentence on substantive structural or technical edits (not a diff dump).
-  - Why: reason for the change.
-  - Stated direction: next planned steps, concrete enough to test in subsequent sessions.
-- Do not edit historical entries. If correcting a past error, append a new entry explaining the correction.
-- Drift detection outcomes:
-  1. Aligned: Recent git changes match stated direction. Proceed to edits.
-  2. Drifted: Git changes diverge from earlier direction. Alert the user before editing: note the discrepancy and ask whether this is an intentional pivot.
-  3. No signal: Document is uncommitted or untouched in git since the last timestamp. Flag this as unverified drift risk.
+- Keep the file append-only. Do not edit past entries; append a new entry to correct an error.
+- Follow [reference/journal-entry-template.md](reference/journal-entry-template.md): include an ISO-8601 UTC timestamp heading, one sentence on substantive structural or technical changes (not a diff dump), the reason, and concrete next steps testable in later sessions.
+- Classify drift against recent git changes:
+  1. Aligned: git changes match stated direction. Proceed to edits.
+  2. Drifted: git changes diverge from stated direction. Alert the user and ask whether this is an intentional pivot before editing.
+  3. No signal: the document is uncommitted or untouched in git since the last timestamp. Flag it as an unverified drift risk.
 
 ## Process
 
-1. Check for `<draft-root>/.writing-journal.md`. If missing, run `scripts/init_journal.sh <draft-root>` and note that tracking begins now.
-2. Gather history by running `scripts/gather_context.sh <manuscript-path> [n-commits]`. Inspect the journal and git commit logs for the file.
-3. Formulate the trajectory brief: Summarize previous planned steps, actual git diffs, and alignment status. Present this brief before making edits.
-4. If drifted, ask the user to clarify whether to adopt the new direction or return to the original plan.
-5. Apply the requested manuscript edits:
-   - For prose refinement, use `academic-humanizer`.
-   - For LaTeX compilation errors or bibliography format, use `latex`.
-   - For symbolic and algebraic proof verification, use `math`.
-6. Record the session outcome by running `scripts/append_entry.sh <draft-root> "<what>" "<why>" "<direction>"` with specific, testable next steps.
+1. Check for `<draft-root>/.writing-journal.md`. If missing, run `scripts/init_journal.sh <draft-root>` and note that tracking starts now.
+2. Run `scripts/gather_context.sh <manuscript-path> [n-commits]`. Inspect the journal and git history.
+3. Present a trajectory brief comparing previous planned steps, actual git diffs, and alignment status before editing.
+4. If drifted, ask the user whether to adopt the new direction or return to the original plan.
+5. Apply the requested edits. Use `academic-humanizer` for prose, `latex` for build errors or bibliographies, and `math` for proof verification.
+6. Run `scripts/append_entry.sh <draft-root> "<what>" "<why>" "<direction>"` with specific, testable next steps.
