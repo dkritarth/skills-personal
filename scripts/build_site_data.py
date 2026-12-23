@@ -30,7 +30,7 @@ IMPORTED = {"academic-humanizer", "markitdown-converter"}
 def field(frontmatter: str, name: str) -> str:
     match = re.search(rf"^{name}:[ \t]*(.*(?:\n[ \t]+.*)*)", frontmatter, re.MULTILINE)
     text = re.sub(r"^[|>][+-]?\s", "", match.group(1)) if match else ""
-    return " ".join(text.split()).strip("\"'")
+    return " ".join(text.split()).strip("\"'").replace('\\"', '"')
 
 
 def category(folder: str) -> str:
