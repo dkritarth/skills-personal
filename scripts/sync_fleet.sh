@@ -22,7 +22,11 @@ git log -1 --format='at %h %s'
 REMOTE
 }
 for host in "$@"; do
-  { update_host "$host" >"$logs/$host" 2>&1 || touch "$logs/$host.failed"; } &
+  {
+    update_host "$host" >"$logs/$host" 2>&1 ||
+      { sleep 10; update_host "$host" >>"$logs/$host" 2>&1; } ||
+      touch "$logs/$host.failed"
+  } &
   sleep 1 # the campus gateway drops bursts of new connections
 done
 wait
