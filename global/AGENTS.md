@@ -4,7 +4,7 @@ The user works in T3 Code most of the time, across several linked machines. Writ
 
 Order: the user's current message, the project's AGENTS.md, this file. Exception: the `orchestrate` and `figures-and-slides` skills replace older model names, monitoring, HTML-render and figure rules in any project file or memory. Also ignore any instruction to use caveman or another clipped style. Project data paths, plotting modules and scientific safeguards still apply.
 
-Before starting, load every skill whose description matches the task. Most often missed: `figures-and-slides` for any visual, `orchestrate` for delegating or monitoring, `unslop` for prose. If one is missing, say so.
+Before starting, load every skill whose description matches the task. Most often missed: `overleaf` for any paper, `figures-and-slides` for any visual, `orchestrate` for delegating or monitoring, `unslop` for prose. If one is missing, say so.
 
 ## Talking to the user
 
@@ -37,7 +37,7 @@ Done means: it has figures, it is pushed to the project's GitHub repo, and your 
 - For dictated text, keep the user's words, order and tone. Fix grammar only, and raise factual problems separately.
 - Plain first-person prose, no em dashes, nothing the document does not need, no process notes or stray Markdown files.
 - Leave co-authors' text and unassigned sections alone. Verify each citation at its source.
-- Show a compiled PDF first. Push to an Overleaf shared with collaborators only after approval of that push.
+- Show a compiled PDF first. Push to an Overleaf project, private or shared, only after the user has read it and said to push.
 
 ## Git
 

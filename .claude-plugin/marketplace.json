@@ -20,6 +20,12 @@
       "category": "writing"
     },
     {
+      "name": "overleaf",
+      "description": "The working loop for papers on Overleaf: one preview PDF, the user's own words, co-authors' text left alone, and no push without a yes.",
+      "source": "./skills/overleaf",
+      "category": "writing"
+    },
+    {
       "name": "latex",
       "description": "Narrow-scoped LaTeX skill: venue templates, compile-error log triage (points at the actual offending file/line), and bib hygiene (duplicate keys, missing fields).",
       "source": "./skills/latex",

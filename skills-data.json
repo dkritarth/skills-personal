@@ -30,6 +30,16 @@
     "is_starred": true
   },
   {
+    "id": "overleaf",
+    "name": "overleaf",
+    "path": "skills/overleaf/SKILL.md",
+    "desc": "When the user works on a paper, report or other technical document that lives on Overleaf, such as pulling it, compiling it, asking what you think of a section, dictating text, editing it or pushing it.",
+    "category": "custom",
+    "is_auto": true,
+    "is_custom": true,
+    "is_starred": true
+  },
+  {
     "id": "msu-dminer-fleet",
     "name": "msu-dminer-fleet",
     "path": "skills/msu-dminer-fleet/SKILL.md",

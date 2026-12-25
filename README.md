@@ -5,6 +5,7 @@ Personal skills repository for Kritarth Dandapat.
 ## Core skills
 
 - **unslop**: Strip AI tells from writing and enforce natural, direct prose.
+- **overleaf**: The working loop for papers on Overleaf: one preview PDF, the user's own words, co-authors' text left alone, and no push without a yes.
 - **writing**: Manuscript drafting assistant that tracks revision history and intent across editing sessions via `.writing-journal.md`.
 - **latex**: Compile-error log triage down to the line, BibTeX hygiene, and venue templates.
 - **math**: Proof structure auditing and automated SymPy claim verification.

@@ -17,6 +17,7 @@ STARRED = [
     "orchestrate",
     "figures-and-slides",
     "unslop",
+    "overleaf",
     "msu-dminer-fleet",
     "file-pr",
     "leaving-pr-comments",
